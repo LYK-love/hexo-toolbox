@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hexo-toolbox"
+version = "0.1.0"
+description = "Interactive CLI to batch edit Hexo front-matter categories and tags"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = [
+  "ruamel.yaml>=0.18",
+]
+
+[project.scripts]
+hexo-toolbox = "hexo_fm.ui.cli:main"
+
+[tool.setuptools]
+packages = ["hexo_fm", "hexo_fm.core", "hexo_fm.parsing", "hexo_fm.io", "hexo_fm.app", "hexo_fm.ui"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
